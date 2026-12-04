@@ -3,13 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yerianny - Mis XV Años</title>
+    <title>Analiz Oviedo - Mis XV Años</title>
     <meta name="theme-color" content="#1E3557">
+    <meta name="description" content="Estás invitado a los XV años de Analiz Oviedo · Sábado 02 de enero de 2027, 7:00 PM · Green Gallery">
+    <!-- Vista previa al compartir (WhatsApp, Facebook, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Invitavale">
+    <meta property="og:url" content="https://invitavale.com/XV-Analiz/">
+    <meta property="og:title" content="Mis XV Años · Analiz Oviedo">
+    <meta property="og:description" content="Sábado 02 de enero de 2027 · 7:00 PM · Green Gallery. ¡Te espero en esta noche mágica!">
+    <meta property="og:image" content="https://invitavale.com/XV-Analiz/og-portada.jpg">
+    <meta property="og:image:secure_url" content="https://invitavale.com/XV-Analiz/og-portada.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Portada de los XV años de Analiz Oviedo">
+    <meta property="og:locale" content="es_DO">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://invitavale.com/XV-Analiz/og-portada.jpg">
     <link rel="preload" as="image" href="portada.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CCSB.css?v=20261127">
+    <link rel="stylesheet" href="CCSB.css?v=20261204b">
 </head>
 <body>
     <!-- ============ Modal de Bienvenida ============ -->
@@ -38,17 +54,17 @@
 
     <!-- ============ Portada (fija) ============ -->
     <header class="hero-section">
-        <img class="hero-bg" src="portada.jpg" alt="Portada XV años de Yerianny">
+        <img class="hero-bg" src="portada.jpg" alt="Portada XV años de Analiz Oviedo">
         <div class="hero-overlay"></div>
         <div class="hero-top">
             <p class="hero-kicker">Mis XV Años</p>
-            <h1 class="names">Yerianny</h1>
-            <p class="hero-phrase">Hay cuentos que se esperan toda la vida…<br>esta noche comienza el mío</p>
+            <h1 class="names">Analiz Oviedo</h1>
+            <p class="hero-phrase">Como cuento de hadas, en un reino no muy lejano,<br>vivía una princesa…</p>
         </div>
         <img class="char hero-bird hb-1" src="personajes/ave-planea.png" alt="" aria-hidden="true">
         <img class="char hero-bird hb-2" src="personajes/ave-baja.png" alt="" aria-hidden="true">
         <div class="hero-content">
-            <p class="hero-date">14 · 08 · 2027</p>
+            <p class="hero-date">02 · 01 · 2027</p>
             <div class="scroll-indicator" aria-hidden="true">
                 <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
             </div>
@@ -91,27 +107,6 @@
             </div>
         </section>
 
-        <!-- Bendición en la iglesia -->
-        <section class="events-section church-section">
-            <div class="event-card">
-                <img class="char church-bird" src="personajes/ave-alas.png" alt="" aria-hidden="true">
-                <img class="church-icon" src="iglesia.png" alt="Iglesia">
-                <div class="gold-rule wide"><span>&#9829;</span></div>
-                <h2 class="event-title">Bendición en la Iglesia</h2>
-                <div class="gold-rule wide"><span>&#9829;</span></div>
-
-                <div class="event-details">
-                    <h4>Día</h4>
-                    <p>Sábado 14 de Agosto - 3:30 PM</p>
-                </div>
-                <div class="event-details">
-                    <h4>Lugar</h4>
-                    <p>Parroquia Nuestra Señora de Ejemplo</p>
-                </div>
-                <button class="btn-royal" onclick="openLocation('ceremony')"><svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>¿Cómo llegar?</button>
-            </div>
-        </section>
-
         <!-- Fiesta: día y lugar -->
         <section class="events-section">
             <div class="event-card">
@@ -125,14 +120,15 @@
 
                 <div class="event-details">
                     <h4>Día</h4>
-                    <p>Sábado 14 de Agosto - 5:00 PM</p>
-                    <p class="event-punctuality">La recepción sigue a la bienvenida</p>
+                    <p>Sábado 02 de Enero de 2027 - 7:00 PM</p>
+                    <p class="event-punctuality">Actividad solo para adultos</p>
                 </div>
+                <img class="venue-photo" src="lugar.webp" alt="Green Gallery" loading="lazy">
                 <div class="event-details">
                     <h4>Lugar</h4>
-                    <p>Salón de Eventos Ejemplo</p>
+                    <p>Green Gallery</p>
                 </div>
-                <button class="btn-royal" onclick="openLocation('reception')"><svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>¿Cómo llegar?</button>
+                <a class="btn-royal" href="https://maps.app.goo.gl/9AkcTZfw1qSumGpi7" target="_blank" rel="noopener"><svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.6"></circle></svg>¿Cómo llegar?</a>
             </div>
         </section>
 
@@ -144,7 +140,7 @@
         <section class="party-section">
             <div class="party-container">
                 <h2 class="section-title">Fiesta</h2>
-                <p class="section-subtitle">Hagamos juntos una noche mágica. Aquí algunos detalles a tener en cuenta.</p>
+                <p class="section-subtitle">En honor de sus Quince Años queremos que nos acompañe a la celebración. Por favor venga a disfrutar esta noche mágica.</p>
                 <div class="party-grid">
                     <div class="party-card has-fairy">
                         <img class="char party-fairy" src="personajes/hada.png" alt="" aria-hidden="true">
@@ -157,7 +153,7 @@
                         <img class="party-icon tall" src="carroza.png" alt="Carroza">
                         <h3>Comparte tus Fotos</h3>
                         <p>Ayúdanos a capturar cada momento, sube las fotos que tomes durante la fiesta.</p>
-                        <button class="btn-royal" onclick="sharePhotos()">Subir Fotos</button>
+                        <a class="btn-royal" href="https://photos.app.goo.gl/WHGz56kpUJYDZMAP8" target="_blank" rel="noopener">Subir Fotos</a>
                     </div>
                 </div>
             </div>
@@ -173,7 +169,7 @@
                     <img class="char bow-bird" src="personajes/ave-lazo.png" alt="" aria-hidden="true">
                 </div>
                 <h2 class="section-title">Regalos</h2>
-                <p class="section-subtitle">Si deseas regalarme algo más que tu hermosa presencia.</p>
+                <p class="section-subtitle">Lista de regalos: lluvia de sobres (efectivo).</p>
                 <button class="btn-royal" onclick="showGifts()">Ver más</button>
             </div>
         </section>
@@ -188,8 +184,8 @@
                     <img class="char clock-cat" src="personajes/lucifer.png" alt="" aria-hidden="true">
                 </div>
                 <h2 class="section-title">Confirma tu Asistencia</h2>
-                <p class="section-subtitle">Antes de que el reloj marque la medianoche… por favor confirma antes del 31 de Julio de 2027</p>
-                <button class="btn-royal" onclick="confirmAttendance()">Confirmar Asistencia</button>
+                <p class="section-subtitle">Antes de que el reloj marque la medianoche… por favor confirma tu asistencia</p>
+                <a class="btn-royal" href="https://wa.me/18494582006?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Analiz%20Oviedo%20(s%C3%A1bado%2002%20de%20enero%2C%207%3A00%20PM%2C%20Green%20Gallery)." target="_blank" rel="noopener">Confirmar Asistencia</a>
             </div>
         </section>
 
@@ -200,8 +196,8 @@
                 <img class="footer-princess" src="cenicienta.png" alt="Cenicienta camino al castillo">
             </div>
             <p>Con cariño,</p>
-            <h3>Yerianny</h3>
-            <p class="footer-date">14 de Agosto, 2027</p>
+            <h3>Analiz Oviedo</h3>
+            <p class="footer-date">02 de Enero, 2027</p>
         </footer>
     </main>
 
@@ -212,10 +208,9 @@
             <img class="modal-crown" src="tiara2.png" alt="">
             <h2 class="modal-title">Código de Vestimenta</h2>
             <p class="modal-text">Formal</p>
-            <p class="modal-text soft">El color azul es exclusivo de la quinceañera</p>
+            <p class="modal-text soft">Color azul claro reservado para la cumpleañera</p>
             <div class="dresscode-colors">
-                <span class="color-dot" style="background:#2C4D7E;" title="Azul: solo la quinceañera"></span>
-                <span class="color-dot" style="background:#A9C6EC;" title="Azul: solo la quinceañera"></span>
+                <span class="color-dot" style="background:#A9C6EC;" title="Azul claro: solo la cumpleañera"></span>
             </div>
         </div>
     </div>
@@ -226,31 +221,14 @@
             <button class="modal-close" onclick="closeGiftsModal()" aria-label="Cerrar">&times;</button>
             <img class="modal-crown" src="tiara2.png" alt="">
             <h2 class="modal-title">Regalos</h2>
-            <p class="modal-text soft">Tu presencia es mi mejor regalo. Si deseas hacerme un obsequio, puedes hacerlo aquí:</p>
-            <div class="bank-card">
-                <p class="bank-label">Banco</p>
-                <p class="bank-value">Banco Ejemplo</p>
-                <p class="bank-label">Tipo de cuenta</p>
-                <p class="bank-value">Cuenta de ahorro</p>
-                <p class="bank-label">Número de cuenta</p>
-                <div class="copy-row">
-                    <p class="bank-value bank-number" id="accountNumber">0000000000</p>
-                    <button class="copy-btn" onclick="copyText('accountNumber', this)" aria-label="Copiar número de cuenta" title="Copiar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
-                </div>
-                <p class="bank-label">Cédula</p>
-                <div class="copy-row">
-                    <p class="bank-value bank-number" id="cedulaNumber">000-0000000-0</p>
-                    <button class="copy-btn" onclick="copyText('cedulaNumber', this)" aria-label="Copiar cédula" title="Copiar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
-                </div>
-                <p class="bank-label">Titular</p>
-                <p class="bank-value">Nombre del Titular</p>
-            </div>
+            <p class="modal-text">Lluvia de sobres</p>
+            <p class="modal-text soft">Tu presencia es mi mejor regalo. Si deseas hacerme un obsequio, será recibido en efectivo dentro de un sobre el día de la celebración.</p>
         </div>
     </div>
 
     <!-- Toast -->
     <div id="toast" class="toast"><div id="toastContent"></div></div>
 
-    <script src="JAVAB.js?v=20261127" defer></script>
+    <script src="JAVAB.js?v=20261204b" defer></script>
 </body>
 </html>

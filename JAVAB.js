@@ -100,7 +100,7 @@ function updateMusicIcon() {
 
 // Countdown
 function initializeCountdown() {
-    const targetDate = new Date('2027-08-14T15:30:00-04:00').getTime();
+    const targetDate = new Date('2027-01-02T19:00:00-04:00').getTime();
     
     function updateCountdown() {
         const now = new Date().getTime();
@@ -221,10 +221,8 @@ function updateSlideCounter() {
 
 // Funciones de los botones
 function openLocation(location) {
-    // Plantilla de ejemplo: aquí va el enlace de Google Maps de cada lugar
-    showToast('Aquí va esto', location === 'ceremony'
-        ? 'Aquí va la ubicación de la iglesia.'
-        : 'Aquí va la ubicación del salón de la fiesta.');
+    // Green Gallery — cambia por el enlace exacto de Google Maps si lo tienes
+    window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Green Gallery República Dominicana'), '_blank');
 }
 
 // NOTA: esta es una plantilla de ejemplo. Reemplaza el contenido de estas
@@ -293,8 +291,8 @@ function copyText(id, btn) {
 }
 
 function confirmAttendance() {
-    // Plantilla de ejemplo: aquí va el enlace de WhatsApp o del formulario de confirmación.
-    showToast('Aquí va esto', 'Aquí va el enlace de WhatsApp para confirmar tu asistencia.');
+    const msg = 'Hola, confirmo mi asistencia a los XV años de Analiz Oviedo (sábado 02 de enero, 7:00 PM, Green Gallery).';
+    window.open('https://wa.me/18494582006?text=' + encodeURIComponent(msg), '_blank');
 }
 
 // Sistema de Toast
