@@ -1303,3 +1303,32 @@ a.btn-royal { text-decoration: none; }
     object-fit: cover;
     margin: 1.2rem auto .4rem;
 }
+
+/* ============ Efecto al hacer scroll ============
+   Los elementos aparecen suavemente (suben, se desenfocan y crecen)
+   cuando entran en pantalla. Usa translate/scale sueltos para no chocar
+   con las animaciones "float" que ya usan transform. */
+.reveal {
+    opacity: 0;
+    translate: 0 38px;
+    filter: blur(6px);
+    transition:
+        opacity .9s cubic-bezier(.22, .8, .3, 1) var(--rd, 0s),
+        translate .9s cubic-bezier(.22, .8, .3, 1) var(--rd, 0s),
+        scale .9s cubic-bezier(.22, .8, .3, 1) var(--rd, 0s),
+        filter .9s ease var(--rd, 0s);
+    will-change: opacity, translate;
+}
+.reveal.r-zoom  { translate: 0 20px; scale: .88; }
+.reveal.r-left  { translate: -46px 0; }
+.reveal.r-right { translate: 46px 0; }
+.reveal.r-fade  { translate: 0 0; }
+.reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1 !important; translate: none !important; scale: none !important; filter: none !important; }
+}

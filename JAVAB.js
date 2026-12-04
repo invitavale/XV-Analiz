@@ -362,3 +362,64 @@ function showToast(title, message) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
 })();
+
+// Efecto al hacer scroll: marca los bloques y los muestra al entrar en pantalla
+(function () {
+    // [selector, variante, retraso escalonado entre hermanos]
+    const groups = [
+        ['.countdown-card', 'r-zoom', 0],
+        ['.event-card > *:not(.char)', '', 0.08],
+        ['.section-divider', 'r-fade', 0],
+        ['.party-section .section-title, .party-section .section-subtitle', '', 0.1],
+        ['.party-card', 'r-zoom', 0.15],
+        ['.gifts-container > *', '', 0.1],
+        ['.rsvp-container > *', '', 0.1],
+        ['.footer-castle', 'r-right', 0],
+        ['.footer-princess', 'r-left', 0.15],
+        ['.footer > p, .footer > h3', '', 0.12]
+    ];
+    function init() {
+        const els = [];
+        groups.forEach(([sel, variant, step]) => {
+            const seen = new Map();
+            document.querySelectorAll(sel).forEach(el => {
+                if (el.classList.contains('reveal')) return;
+                const parent = el.parentElement;
+                const i = seen.get(parent) || 0;
+                seen.set(parent, i + 1);
+                el.classList.add('reveal');
+                if (variant) el.classList.add(variant);
+                if (step) el.style.setProperty('--rd', Math.min(i * step, 0.6) + 's');
+                els.push(el);
+            });
+        });
+        // Revisa en cada scroll: muestra lo que ya entró en pantalla
+        // (o lo que se pasó de largo con un scroll rápido)
+        let pending = els.slice();
+        let ticking = false;
+        function check() {
+            ticking = false;
+            const limit = window.innerHeight * 0.9;
+            const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+            pending = pending.filter(el => {
+                if (atBottom || el.getBoundingClientRect().top < limit) {
+                    el.classList.add('is-visible');
+                    return false;
+                }
+                return true;
+            });
+            if (!pending.length) {
+                window.removeEventListener('scroll', onScroll);
+                window.removeEventListener('resize', onScroll);
+            }
+        }
+        function onScroll() {
+            if (!ticking) { ticking = true; requestAnimationFrame(check); }
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        check();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();
