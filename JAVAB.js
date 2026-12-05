@@ -423,3 +423,74 @@ function showToast(title, message) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
 })();
+
+// Frase que se escribe "por arte de magia" bajo la cuenta regresiva
+(function () {
+    function init() {
+        const box = document.querySelector('.magic-text');
+        if (!box) return;
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const text = box.getAttribute('data-text') || box.textContent;
+        box.textContent = '';
+        box.setAttribute('aria-label', text);
+        const chars = [];
+        // palabras en bloques para que no se partan al final de la línea
+        text.split(/(\s+)/).forEach(part => {
+            if (/^\s+$/.test(part)) { box.appendChild(document.createTextNode(part)); return; }
+            const w = document.createElement('span');
+            w.style.whiteSpace = 'nowrap';
+            w.setAttribute('aria-hidden', 'true');
+            [...part].forEach(c => {
+                const s = document.createElement('span');
+                s.className = 'ch';
+                s.textContent = c;
+                w.appendChild(s);
+                chars.push(s);
+            });
+            box.appendChild(w);
+        });
+        const wand = document.createElement('span');
+        wand.className = 'magic-wand';
+        wand.style.opacity = '0';
+        box.appendChild(wand);
+
+        let started = false;
+        function start() {
+            if (started) return;
+            started = true;
+            window.removeEventListener('scroll', check);
+            let i = 0;
+            wand.style.opacity = '1';
+            const step = () => {
+                if (i >= chars.length) {
+                    wand.classList.add('gone');
+                    return;
+                }
+                const c = chars[i];
+                c.classList.add('on');
+                setTimeout(() => c.classList.add('done'), 900);
+                wand.style.left = (c.offsetLeft + c.offsetWidth + c.offsetParent.offsetLeft - box.offsetLeft) + 'px';
+                wand.style.top = (c.offsetTop + c.offsetParent.offsetTop - box.offsetTop + c.offsetHeight * 0.45) + 'px';
+                if (i % 3 === 0) {
+                    const d = document.createElement('span');
+                    d.className = 'magic-dust';
+                    d.style.left = wand.style.left;
+                    d.style.top = wand.style.top;
+                    d.style.setProperty('--dx', (Math.random() * 20 - 10) + 'px');
+                    box.appendChild(d);
+                    setTimeout(() => d.remove(), 1200);
+                }
+                i++;
+                setTimeout(step, chars[i - 1].textContent === ',' ? 260 : 55);
+            };
+            setTimeout(step, 700);
+        }
+        function check() {
+            if (box.getBoundingClientRect().top < window.innerHeight * 0.85) start();
+        }
+        window.addEventListener('scroll', check, { passive: true });
+        check();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();
