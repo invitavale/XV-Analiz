@@ -25,14 +25,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CCSB.css?v=20261205b">
+    <link rel="stylesheet" href="CCSB.css?v=20261205e">
 </head>
 <body>
     <!-- ============ Modal de Bienvenida ============ -->
     <div id="welcomeModal" class="modal-overlay">
         <div class="welcome-hero">
             <img class="welcome-carriage" src="carroza.png" alt="Carroza de cristal">
-            <h1 class="welcome-title">Bienvenidos a la<br>invitación de mis<br><span>XV Años</span></h1>
+            <p class="welcome-story">Como en un cuento de hadas,<br>en un reino no muy lejano,<br>vive una princesa llamada</p>
+            <h1 class="welcome-title"><span>Analiz Oviedo</span></h1>
             <p class="welcome-note">La música de fondo es parte de la experiencia</p>
             <div class="welcome-actions">
                 <button id="enterWithMusic" class="btn-royal" onclick="enterWithMusicClick()">Ingresar con música</button>
@@ -57,7 +58,7 @@
         <img class="hero-bg" src="portada.jpg" alt="Portada XV años de Analiz Oviedo">
         <div class="hero-overlay"></div>
         <div class="hero-top">
-            <p class="hero-intro">Como en un cuento de hadas,<br>en un reino no muy lejano,<br>vive una princesa llamada</p>
+            <p class="hero-kicker">Mis XV Años</p>
             <h1 class="names">Analiz Oviedo</h1>
         </div>
         <img class="char hero-bird hb-1" src="personajes/ave-planea.png" alt="" aria-hidden="true">
@@ -108,7 +109,18 @@
 
         <!-- Frase que se escribe sola (debajo del conteo) -->
         <section class="magic-section">
-            <p class="magic-text" data-text="En honor a sus Quince Años, queremos que nos acompañe a celebrar esta noche mágica, donde los sueños se hacen realidad.">En honor a sus Quince Años, queremos que nos acompañe a celebrar esta noche mágica, donde los sueños se hacen realidad.</p>
+            <div class="pass-ticket" id="passBadge" hidden>
+                <div class="pass-main">
+                    <span class="pass-kicker">Pase Real</span>
+                    <span class="pass-label">Invitación válida para</span>
+                    <span class="pass-unit" id="passUnit">personas</span>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-num" id="passNum">2</span>
+                    <span class="pass-adm" id="passAdm">pases</span>
+                </div>
+            </div>
+            <p class="magic-text" data-text="En honor a sus Quince Años, el Rey y la Reina le invitan a celebrar esta noche mágica, donde los sueños se hacen realidad.">En honor a sus Quince Años, el Rey y la Reina le invitan a celebrar esta noche mágica, donde los sueños se hacen realidad.</p>
         </section>
 
         <!-- Fiesta: día y lugar -->
@@ -233,6 +245,6 @@
     <!-- Toast -->
     <div id="toast" class="toast"><div id="toastContent"></div></div>
 
-    <script src="JAVAB.js?v=20261205b" defer></script>
+    <script src="JAVAB.js?v=20261205e" defer></script>
 </body>
 </html>
